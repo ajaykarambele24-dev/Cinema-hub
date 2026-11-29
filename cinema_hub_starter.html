@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Cinema Hub — Marathi, South आणि Hindi चित्रपटांची माहिती, ट्रेलर आणि अधिकृत पाहण्याचे दुवे.">
+<title>Cinema Hub | Movies & Trailers</title>
+<style>
+:root{--bg:#090d18;--panel:#121a2b;--panel2:#1a2540;--text:#f5f7ff;--muted:#aab4ca;--accent:#ffb703;--line:#293550}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#090d18ed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.nav{max-width:1150px;margin:auto;padding:14px 20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.brand{font-size:1.35rem;font-weight:900;letter-spacing:.4px}.brand span{color:var(--accent)}
+nav{display:flex;gap:16px;flex:1;flex-wrap:wrap}nav a{color:var(--muted);text-decoration:none;font-size:.94rem}nav a:hover{color:white}
+button,.btn{border:0;border-radius:10px;padding:10px 14px;background:var(--accent);color:#171717;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block}
+button.secondary,.btn.secondary{background:var(--panel2);color:white;border:1px solid var(--line)}
+main{max-width:1150px;margin:auto;padding:24px 20px 60px}
+.hero{border:1px solid var(--line);border-radius:22px;padding:clamp(24px,5vw,54px);background:radial-gradient(circle at 85% 20%,#39456d 0,transparent 35%),linear-gradient(120deg,#17233e,#101727 65%);min-height:280px;display:flex;align-items:center}
+.hero-content{max-width:650px}.eyebrow{color:var(--accent);font-weight:800;text-transform:uppercase;letter-spacing:1.5px;font-size:.8rem}
+h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.05;margin:10px 0 14px}.hero p{color:#d1d8e8;max-width:560px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0e1524;color:white;font:inherit}
+#search{max-width:420px}.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter{background:var(--panel);color:var(--muted);border:1px solid var(--line)}.filter.active{background:var(--accent);color:#171717}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:30px 0 14px}.section-head h2{margin:0;font-size:1.4rem}.muted{color:var(--muted);font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.poster{height:205px;display:grid;place-items:center;text-align:center;padding:15px;background:linear-gradient(145deg,#273b62,#111a2d);font-size:2.3rem}
+.poster small{display:block;font-size:.8rem;color:#dce4f4;margin-top:8px}
+.card-body{padding:14px}.card h3{font-size:1.05rem;margin:0 0 5px}.tag{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:3px 8px;color:var(--muted);font-size:.75rem;margin:4px 4px 8px 0}
+.card p{font-size:.88rem;color:var(--muted);min-height:42px;margin:4px 0 12px}.card-actions{display:flex;gap:8px;flex-wrap:wrap}.card-actions a{font-size:.82rem;padding:8px 10px}
+.notice{margin:24px 0;padding:14px 16px;border:1px solid #6d5521;background:#2a2212;border-radius:12px;color:#f6dfaa;font-size:.9rem}
+.admin{margin-top:36px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field label{display:block;color:var(--muted);font-size:.85rem;margin-bottom:6px}.field.full{grid-column:1/-1}
+footer{border-top:1px solid var(--line);padding:24px 20px;color:var(--muted);text-align:center;font-size:.85rem}
+.empty{padding:30px;text-align:center;color:var(--muted);grid-column:1/-1}
+@media(max-width:650px){.nav{gap:12px}nav{order:3;flex-basis:100%}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.poster{height:180px}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <div class="brand">CINEMA <span>HUB</span></div>
+  <nav><a href="#movies">Movies</a><a href="#trailers">Trailers</a><a href="#about">About</a><a href="#admin">Admin</a></nav>
+  <a class="btn" href="#movies">Explore</a>
+</div></header>
+<main>
+<section class="hero">
+ <div class="hero-content">
+  <div class="eyebrow">Marathi • South • Hindi</div>
+  <h1>तुमच्या आवडीचे चित्रपट, एकाच ठिकाणी.</h1>
+  <p>चित्रपटांची माहिती, ट्रेलर आणि अधिकृतपणे पाहण्याचे दुवे शोधा. Cinema Hub वर तुमचे स्वागत आहे!</p>
+  <a class="btn" href="#movies">चित्रपट पाहा</a>
+ </div>
+</section>
+<div class="tools">
+ <input id="search" type="search" placeholder="चित्रपटाचे नाव शोधा..." aria-label="चित्रपट शोधा">
+ <div class="filters" id="filters">
+  <button class="filter active" data-category="All">All</button>
+  <button class="filter" data-category="Marathi">Marathi</button>
+  <button class="filter" data-category="South">South</button>
+  <button class="filter" data-category="Hindi">Hindi</button>
+ </div>
+</div>
+<section id="movies">
+ <div class="section-head"><h2>Featured Movies</h2><span class="muted" id="count"></span></div>
+ <div class="grid" id="movieGrid"></div>
+</section>
+<div class="notice">कृपया फक्त स्वतःचे, परवानगी घेतलेले किंवा अधिकृतरीत्या उपलब्ध चित्रपट/ट्रेलरच जोडा. ही सुरुवातीची वेबसाइट डेमो आहे; ती पूर्ण चित्रपट होस्ट किंवा स्ट्रीम करत नाही.</div>
+<section id="trailers">
+ <div class="section-head"><h2>Trailers & Official Links</h2></div>
+ <p class="muted">प्रत्येक चित्रपटाच्या कार्डमध्ये अधिकृत ट्रेलर किंवा कायदेशीर पाहण्याचा दुवा जोडता येईल.</p>
+</section>
+<section class="admin" id="admin">
+ <div class="section-head"><h2>Admin – Add Movie</h2><span class="muted">या ब्राउझरमध्ये डेमो नोंद</span></div>
+ <form id="movieForm" class="form-grid">
+  <div class="field"><label for="title">Movie title *</label><input id="title" required placeholder="उदा. माझा चित्रपट"></div>
+  <div class="field"><label for="category">Category *</label><select id="category"><option>Marathi</option><option>South</option><option>Hindi</option></select></div>
+  <div class="field"><label for="year">Year</label><input id="year" type="number" min="1900" max="2100" placeholder="2026"></div>
+  <div class="field"><label for="language">Language</label><input id="language" placeholder="उदा. Marathi"></div>
+  <div class="field full"><label for="description">Short description</label><textarea id="description" rows="2" placeholder="चित्रपटाबद्दल थोडक्यात..."></textarea></div>
+  <div class="field full"><label for="trailer">Official trailer / legal watch URL</label><input id="trailer" type="url" placeholder="https://..."></div>
+  <div class="field full"><button type="submit">Add Movie</button></div>
+ </form>
+ <p class="muted">टीप: ही नोंद सध्या फक्त या डिव्हाइसच्या ब्राउझरमध्ये राहते. सार्वजनिक वेबसाइटसाठी पुढे सुरक्षित database आणि admin login जोडावे लागेल.</p>
+</section>
+<section id="about" class="section-head"><div><h2>About Cinema Hub</h2><p class="muted">चित्रपट प्रेमींसाठी माहिती, ट्रेलर आणि अधिकृत पाहण्याचे दुवे.</p></div></section>
+</main>
+<footer>© <span id="yearNow"></span> Cinema Hub. सर्व हक्क संबंधित मालकांचे.</footer>
+<script>
+const movies = [
+ {title:"Sairat",category:"Marathi",year:"2016",language:"Marathi",description:"लोकप्रिय मराठी चित्रपटाची माहिती.",trailer:""},
+ {title:"Kantara",category:"South",year:"2022",language:"Kannada",description:"दक्षिण भारतीय चित्रपटाची माहिती.",trailer:""},
+ {title:"Drishyam 2",category:"Hindi",year:"2022",language:"Hindi",description:"थरारक चित्रपटाची माहिती.",trailer:""},
+ {title:"Natsamrat",category:"Marathi",year:"2016",language:"Marathi",description:"गाजलेल्या मराठी चित्रपटाची माहिती.",trailer:""}
+];
+let active="All";
+const grid=document.getElementById("movieGrid"),search=document.getElementById("search");
+function render(){
+ const q=search.value.trim().toLowerCase();
+ const list=movies.filter(m=>(active==="All"||m.category===active)&&(`${m.title} ${m.category} ${m.language}`.toLowerCase().includes(q)));
+ document.getElementById("count").textContent=`${list.length} movies`;
+ grid.innerHTML=list.length?list.map((m,i)=>`<article class="card"><div class="poster" aria-hidden="true">🎬<small>${m.category} CINEMA</small></div><div class="card-body"><h3>${escapeHtml(m.title)}</h3><span class="tag">${escapeHtml(m.category)}</span><span class="tag">${escapeHtml(m.year||"Year N/A")}</span><p>${escapeHtml(m.description||"चित्रपटाची माहिती लवकरच.")}</p><div class="card-actions">${m.trailer?`<a class="btn" href="${safeUrl(m.trailer)}" target="_blank" rel="noopener">Official link</a>`:"<span class='muted'>Link not added</span>"}</div></div></article>`).join(""):'<div class="empty">चित्रपट सापडला नाही.</div>';
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function safeUrl(s){try{const u=new URL(s);return ["http:","https:"].includes(u.protocol)?escapeHtml(u.href):"#"}catch{return "#"}}
+document.getElementById("filters").addEventListener("click",e=>{if(e.target.dataset.category){active=e.target.dataset.category;document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b===e.target));render();}});
+search.addEventListener("input",render);
+document.getElementById("movieForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const title=document.getElementById("title").value.trim();if(!title)return;
+ movies.unshift({title,category:document.getElementById("category").value,year:document.getElementById("year").value,language:document.getElementById("language").value,description:document.getElementById("description").value,trailer:document.getElementById("trailer").value});
+ e.target.reset();active="All";document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b.dataset.category==="All"));render();document.getElementById("movies").scrollIntoView({behavior:"smooth"});
+});
+document.getElementById("yearNow").textContent=new Date().getFullYear();render();
+</script>
+</body></html>
